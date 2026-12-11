@@ -1,0 +1,26 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE / editor
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datasets & processed data (too large for GitHub)
+data/
+
+# Model artifacts (uncomment if tracking models via Git LFS or external storage)
+# models/
+
+# OS / logs
+.DS_Store
+Thumbs.db
+*.log
