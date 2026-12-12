@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 
@@ -42,8 +43,9 @@ def clean_retail_data(df: pd.DataFrame) -> pd.DataFrame:
 
     df_clean = df_clean.drop_duplicates().copy()
 
-    df_clean["description"] = df_clean["description"].astype("string").str.strip()
-    df_clean["description"] = df_clean["description"].replace("", pd.NA)
+    df_clean = df_clean.dropna(subset=["description"]).copy()
+    df_clean["description"] = df_clean["description"].astype(str).str.strip()
+    df_clean["description"] = df_clean["description"].replace("", np.nan)
     df_clean = df_clean.dropna(subset=["description"]).copy()
 
     df_clean["invoicedate"] = pd.to_datetime(
